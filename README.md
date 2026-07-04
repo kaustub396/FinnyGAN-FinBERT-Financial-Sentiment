@@ -10,7 +10,7 @@ A research-oriented NLP system that improves financial sentiment classification 
 
 ## 🧠 System Architecture
 
-![FinnyGAN Architecture](finny_GAN.pdf)
+![FinnyGAN Architecture](figures/finny_GAN.pdf)
 
 This system integrates directly into trading and sentiment pipelines:
 1. **Feature Extraction**: Extracts `[CLS]` sequence embeddings from a pre-trained FinBERT encoder.
