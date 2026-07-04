@@ -1,0 +1,26 @@
+# LaTeX temporary files
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.pdfsync
+*.fls
+*.fdb_latexmk
+sn-article.pdf
+sn-article_highlighted.pdf
+
+# Python temporary files
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.pytest_cache/
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

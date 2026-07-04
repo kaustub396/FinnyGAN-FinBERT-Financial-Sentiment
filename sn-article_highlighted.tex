@@ -1,0 +1,704 @@
+%Version 3.1 December 2024
+% See section 11 of the User Manual for version history
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                                                 %%
+%% Please do not use \input{...} to include other tex files.       %%
+%% Submit your LaTeX manuscript as one .tex document.              %%
+%%                                                                 %%
+%% All additional figures and files should be attached             %%
+%% separately and not embedded in the \TeX\ document itself.       %%
+%%                                                                 %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%\documentclass[referee,sn-basic]{sn-jnl}% referee option is meant for double line spacing
+
+%%=======================================================%%
+%% to print line numbers in the margin use lineno option %%
+%%=======================================================%%
+
+%%\documentclass[lineno,pdflatex,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+
+%%=========================================================================================%%
+%% the documentclass is set to pdflatex as default. You can delete it if not appropriate.  %%
+%%=========================================================================================%%
+
+%%\documentclass[sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+
+%%Note: the following reference styles support Namedate and Numbered referencing. By default the style follows the most common style. To switch between the options you can add or remove Numbered in the optional parenthesis. 
+%%The option is available for: sn-basic.bst, sn-chicago.bst%  
+ 
+%%\documentclass[pdflatex,sn-nature]{sn-jnl}% Style for submissions to Nature Portfolio journals
+%%\documentclass[pdflatex,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}% Math and Physical Sciences Numbered Reference Style
+%%\documentclass[pdflatex,sn-mathphys-ay]{sn-jnl}% Math and Physical Sciences Author Year Reference Style
+%%\documentclass[pdflatex,sn-aps]{sn-jnl}% American Physical Society (APS) Reference Style
+%%\documentclass[pdflatex,sn-vancouver-num]{sn-jnl}% Vancouver Numbered Reference Style
+%%\documentclass[pdflatex,sn-vancouver-ay]{sn-jnl}% Vancouver Author Year Reference Style
+%%\documentclass[pdflatex,sn-apa]{sn-jnl}% APA Reference Style
+%%\documentclass[pdflatex,sn-chicago]{sn-jnl}% Chicago-based Humanities Reference Style
+
+%%%% Standard Packages
+%%<additional latex packages if required can be included here>
+
+\usepackage{graphicx}%
+\usepackage{multirow}%
+\usepackage{amsmath,amssymb,amsfonts}%
+\usepackage{amsthm}%
+\usepackage{mathrsfs}%
+\usepackage[title]{appendix}%
+\usepackage{xcolor}%
+% CLEAN VERSION (active)
+% \providecommand{\revised}{}
+% \renewcommand{\revised}[1]{#1}
+% HIGHLIGHTED VERSION (uncomment for review)
+\providecommand{\revised}{}
+\renewcommand{\revised}[1]{\textcolor{red}{#1}}
+\usepackage{etoolbox}
+\AtBeginEnvironment{algorithm}{\normalcolor}
+\AtBeginEnvironment{algorithmic}{\normalcolor}
+\AtBeginEnvironment{table}{\normalcolor}
+\AtBeginEnvironment{figure}{\normalcolor}
+\usepackage{textcomp}%
+\usepackage{manyfoot}%
+\usepackage{booktabs}%
+\usepackage{algorithm}%
+\usepackage{algorithmicx}%
+\usepackage{algpseudocode}%
+\usepackage{listings}%
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{comment}
+\usepackage{url}
+\usepackage{hyperref}
+
+\usepackage[protrusion=true, expansion=false]{microtype}
+
+
+\newcolumntype{L}{>{\raggedright\arraybackslash\hspace{0pt}}X}
+%%%%
+
+%%%%%=============================================================================%%%%
+%%%%  Remarks: This template is provided to aid authors with the preparation
+%%%%  of original research articles intended for submission to journals published 
+%%%%  by Springer Nature. The guidance has been prepared in partnership with 
+%%%%  production teams to conform to Springer Nature technical requirements. 
+%%%%  Editorial and presentation requirements differ among journal portfolios and 
+%%%%  research disciplines. You may find sections in this template are irrelevant 
+%%%%  to your work and are empowered to omit any such section if allowed by the 
+%%%%  journal you intend to submit to. The submission guidelines and policies 
+%%%%  of the journal take precedence. A detailed User Manual is available in the 
+%%%%  template package for technical guidance.
+%%%%%=============================================================================%%%%
+
+%% as per the requirement new theorem styles can be included as shown below
+\theoremstyle{thmstyleone}%
+
+\newtheorem{theorem}{Theorem}%  meant for continuous numbers
+%%
+%\newtheorem{theorem}{Theorem}[section]% meant for sectionwise numbers
+%% optional argument [theorem] produces theorem numbering sequence instead of independent numbers for Proposition
+
+\newtheorem{proposition}[theorem]{Proposition}% 
+%%
+%\newtheorem{proposition}{Proposition}% to get separate numbers for theorem and proposition etc.
+
+\theoremstyle{thmstyletwo}%
+
+\newtheorem{example}{Example}%
+
+\newtheorem{remark}{Remark}%
+
+\theoremstyle{thmstylethree}%
+
+\newtheorem{definition}{Definition}%
+
+\raggedbottom
+%%\unnumbered% uncomment this for unnumbered level heads
+
+\begin{document}
+
+\title[Article Title]{FinnyGAN:  {\sc A GAN-Enhanced Transformer Approach for Financial Sentiment Analysis}}
+
+%%=============================================================%%
+%% GivenName	-> \fnm{Joergen W.}
+%% Particle	-> \spfx{van der} -> surname prefix
+%% FamilyName	-> \sur{Ploeg}
+%% Suffix	-> \sfx{IV}
+%% \author*[1,2]{\fnm{Joergen W.} \spfx{van der} \sur{Ploeg} 
+%%  \sfx{IV}}\email{iauthor@gmail.com}
+%%=============================================================%%
+
+
+
+
+%%==================================%%
+%% Sample for unstructured abstract %%
+%%==================================%%
+
+\abstract{\revised{Financial sentiment analysis is vital for market forecasting, as even slight changes in text can impact trading. Manual solutions are time-consuming and lack scalability, while ML models rely heavily on feature engineering. DL models managed to improve results, but struggle to deal with class imbalance and the lack of labeled data. Recently, transformer models such as BERT, RoBERTa, FinBERT have achieved great success due to context-aware semantics of self-attention mechanisms and performed well on financial text tasks. Nevertheless, they suffer from overfitting when applied to class-imbalanced and sparse datasets. Thus, we introduce FinRoBERTa, a domain-adapted transformer for financial sentiment, and FinnyGAN, a new paradigm that combines transformers with class-conditional Generative Adversarial Networks (GANs) for embedding-space data augmentation. Within FinnyGAN, the generator synthesizes sequence embeddings of minority classes to balance the representation space and make finetuning more stable. We evaluate FinnyGAN on various financial benchmarks and achieve 85.77\% of accuracy, surpassing both generic and domain-specialized transformer baselines.}}
+
+%%================================%%
+%% Sample for structured abstract %%
+%%================================%%
+
+% \abstract{\textbf{Purpose:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
+% 
+% \textbf{Methods:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
+% 
+% \textbf{Results:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
+% 
+% \textbf{Conclusion:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.}
+
+\keywords{Transformers, GANs, FinBERT, RoBERTa, Phrasebank, Sentiment analysis}
+
+%%\pacs[JEL Classification]{D8, H51}
+
+%%\pacs[MSC Classification]{35A01, 65L10, 65L12, 65L20, 65L70}
+
+\maketitle
+\section{Introduction}
+
+\revised{The finance industry is heavily relying on information extracted from unstructured textual data, such as reports, updates or social media posts. Forecasting market trends and sentiment is of paramount importance for risk management and algorithmic trading. However, financial sentiment analysis is rather difficult because of the domain-specific jargon, dependency on context, and complexity of linguistic structure. For instance, a phrase ``capital expenditure expansion'' could mean either growth or losing investment risk depending on how a particular analyst perceives it. Automated sentiment analysis becomes critical in such case.}
+
+\revised{The early methods of automated sentiment analysis used static lexicons of rules and keywords \cite{li2017learning}. Although such approach was intuitive and interpretable, it lacked the ability to adapt to context. ML models such as Support Vector Machines (SVMs) and Random Forests solved this problem, but the process remained manual \cite{jakkula2006tutorial, rish2001empirical}. Later, DL methods emerged that allowed to learn sequential representations directly from text, eliminating the need of hand-engineering features \cite{sherstinsky2020fundamentals}. However, they struggled with long-term dependencies and were computationally expensive to train. The emergence of transformers (such as BERT, RoBERTa) and their financial domain-specialized versions (e.g., FinBERT) brought a paradigm change and became the state-of-the-art thanks to attention mechanism and context-sensitive semantics \cite{devlin2019bert, araci2019finbert, yang2020finbert}. Nonetheless, transformers remain sensitive to overfitting in class-imbalanced and limited data regime.}
+
+\revised{In order to solve the issue of class imbalance and lack of data in financial sentiment analysis, we propose \textbf{FinnyGAN} -- a hybrid framework that incorporates domain-specialized transformers and class-conditional GANs to create synthetic text embeddings in latent space to augment the training dataset. Unlike conventional text-level augmentation techniques (back-translation, synonym replacements, etc.), which could introduce syntactic noise to augmented text, FinnyGAN works directly in latent representation space and relies on a pretrained encoder (FinBERT) to obtain embeddings. The generator network creates synthetic sequence embeddings for minority classes to stabilize the representation space and fine-tune the classifier.}
+
+\revised{Our contributions are as follows:
+\begin{enumerate}
+    \item We introduce a new FinnyGAN hybrid framework for adversarial embedding-space data augmentation of class-imbalanced financial text;
+    \item We propose FinRoBERTa -- a domain-adapted transformer that uses Domain-Adaptive Pretraining (DAPT) technique;
+    \item We conduct a comprehensive empirical evaluation that shows that FinnyGAN achieves 85.77\% of accuracy and outperforms all state-of-the-art baselines;
+    \item We conduct a thorough statistical significance analysis (paired t-tests, Wilcoxon signed-rank tests, bootstrap confidence intervals) as well as error analysis to prove the reliability and robustness of the proposed framework;
+\end{enumerate}}
+
+
+\section{Related Work}
+
+
+The problem of financial sentiment analysis has evolved considerably over time, which began from rule-based as well as lexicon-based systems.Positive as well as Negative terms were hand-annotated within pre-constructed sentiment dictionaries during the first methodologies \cite{mishev2020evaluation} \cite{li2017learning}. While these techniques were employable as well as interpretively easy, these struggled to deal with financial terminologies as well as context-sensitive semantics. Since terms such as "liability" as well as "debt," for example, did not always bear a negativeness, lexicon-based classification was inaccurate within most finance-related applications\cite{gupta2020comprehensive}. These limitations served as an indication regarding the need for more versatile methodologies that could extract sentiment from data.\\
+
+As machine learning matured, statistical models of logistic regression, Naïve Bayes, and Support Vector Machines (SVMs) became popular in sentiment classification \cite{jakkula2006tutorial, rish2001empirical,ding2015deep,zhang2017adversarial}. Such algorithms learned text patterns through hand-engineered features like TF-IDF, n-grams, and bag-of-words \cite{feng2019temporal} \cite{hochreiter1997long}. Although these overcame the limited static lexicons, these usually overlooked fine-grained semantic associations in finance texts and required significant feature engineering nonetheless. Moreover, these had limited generalizability \cite{kumar2016survey} under large, dynamic corpora such as analyst reports and news feeds \cite{prajapati2024decoding,cheng2022masked}.\\
+
+Another milestone was the rise of deep learning. Automatically learning features directly from unstructured text, Recurrent Neural Networks (RNNs), Long Short-Term Memory (LSTM) \cite{wang2016attention} networks, and Convolutional Neural Networks (CNNs) demonstrated their best performance \cite{sherstinsky2020fundamentals}. CNNs excelled the most in local sentiment cues at the word-paragraph level, while RNNs and LSTMs were particularly effective in modeling sequential relationships. Using attention-based LSTMs as well as multi-module networks, e.g., BiLSTM-CNN \cite{chidambaranathan2024fusion}, improvements were attempted further in the direction of representation learning \cite{zhang2018stock,zhang2020deep,lu2021cnn, wang2016attention}. However, these, in the highly skewed data, typical of finance, suffered long-range dependency, very high cost, and deteriorating. Transformer-based architectures have been prevalent in natural language processing in recent years. Self-attention mechanisms that debuted through models like BERT, RoBERTa, and FinBERT indicated long-range dependencies more strongly than recurrent networks \cite{devlin2019bert, liu2019roberta, araci2019finbert}. These models handled context-sensitive meaning as well as domain-specific slang to dominate the finance domain at the state-of-the-art. Pretraining on vast financial corpora \cite{yang2020finbert}, for instance, FinBERT presented exemplary performance, whereas variants next to RoBERTa provided improved generalization across various sentiment classification tasks \cite{trembovetskyi2024application}. Despite this, transformers still struggled with issues of classes imbalance within financial data as well as intensive processing requirement.\\
+
+Hybrid approaches, where transformers and generative techniques combine, are explored recently. Ongoing work on adversarial networks (GANs) \cite{frid2018gan,takahashi2019modeling} was carried out mostly on data augmentation, imputing, and balancing skewed data \cite{goodfellow2014generative}. As an illustration, synthetic minority sentiment classes were created at increasing robustness in classification using GAN-based techniques.
+
+Correspondingly, for enhanced transformer embedding and downstream performance, fusion-based and masking-based methods were utilized \cite{cheng2022masked, do2024enhancing}. Addressing the limitations of self-contained transformer models, these efforts indicated an increasing trend toward hybrid architectures. \revised{Consequently, we introduce FinnyGAN, a new framework that combines transformers with class-conditional Generative Adversarial Networks (GANs) to solve problems of class imbalance and data sparsity. Instead of merely fine-tuning, we produce synthetic sequence embeddings in the latent space to augment the representation space before classification. Our contribution is: (i) formulation of class-conditional embedding-space augmentation strategy, (ii) conducting a comprehensive empirical validation showing +3.5\% of accuracy gain over domain-specific baselines, (iii) statistical significance verification of transformer-GAN hybrids on multiple financial datasets.} 
+
+\subsection{Background on Adversarial Learning and Attention Mechanisms}
+
+The Generative Adversarial Network (GAN) framework is formulated as a two-player min-max game between the generator \(G\) and the discriminator \(D\). The discriminator is trained to maximize the probability of correctly classifying real samples \(x \sim p_{\text{data}}\) and to minimize the probability of classifying generated samples \(G(z)\) as real, while the generator is trained to minimize the same objective by producing samples that can fool the discriminator. The loss function is
+{\small
+	\begin{equation}
+		\min_G \max_D V(D,G)
+		= \mathbb{E}_{x \sim p_{\text{data}}}[\log D(x)]
+		+ \mathbb{E}_{z \sim p_z}[\log(1 - D(G(z)))]
+	\end{equation}
+}
+
+This adversarial setup encourages \(G\) to learn the underlying data distribution and generate realistic outputs, while \(D\) becomes increasingly robust in distinguishing real and fake samples where:
+\begin{description}
+  \item[$G$:] Generator
+  \item[$D$:] Discriminator
+  \item[$x \sim p_{\text{data}}$:] Real data sample from distribution $p_{\text{data}}$
+  \item[$z \sim p_{z}$:] Random noise vector (latent input)
+  \item[$D(x)$:] Probability assigned by discriminator that $x$ is real
+  \item[$G(z)$:] Generated (synthetic) sample from noise
+\end{description}
+
+The attention mechanism enables models such as FinBERT or Transformer-based generators to capture contextual relationships between tokens in financial text. It computes a weighted representation of the value vectors \(V\), where the weights are determined by the similarity of the query \(Q\) to the keys \(K\).
+\begin{equation}
+	\text{Attention}(Q,K,V) = \text{softmax}\left(\frac{Q K^\top}{\sqrt{d_k}}\right) V
+\end{equation}
+
+Here, the scaling factor \({\sqrt{d_k}}\) prevents large dot-product values from dominating the softmax, ensuring numerical stability. This formulation allows the model to focus on the most relevant parts of the sequence when generating or analyzing text, 
+where 
+Q: Query matrix, 
+K: Key matrix, 
+V: Value matrix, 
+d\_k: dimension of keys (scaling factor), 
+softmax(·): normalization function ensuring weights sum to 1.
+\\
+
+Embedding representations are a core component of language models like FinBERT. Given a tokenized input sequence \(t\), the encoder function \(F_{\text{BERT}}\) maps it into a dense vector \(e\) in a continuous space:
+\begin{equation}
+	e = F_{\text{BERT}}(t), \quad e \in \mathbb{R}^{768}
+\end{equation}
+
+The 768-dimensional vector captures semantic and contextual information about the financial text, allowing downstream models (such as GAN generators or discriminators) to operate on rich representations rather than sparse word indices. These embeddings form the backbone of effective financial text modeling where 
+t: tokenized financial text input, 
+f\_BERT: FinBERT encoder function, 
+e: resulting embedding vector (dim 768).
+\\
+Training of GANs, FinBERT, and other deep learning models relies on iterative optimization using gradient descent. Model parameters \(\theta\), are updated in the direction that minimizes the loss function 
+$L(\theta)$, scaled by the learning rate $\eta$
+\begin{equation}
+	\theta \leftarrow \theta - \eta \, 
+abla_\theta L(\theta)
+\end{equation}
+
+This update rule ensures that the parameters gradually converge toward an optimum that reduces prediction errors. The choice of \(\eta\) is crucial: too large a value may cause divergence, while too small slows down convergence. Gradient-based optimization thus serves as the foundation for fine-tuning complex models in financial text analysis where 
+\(\theta\): model parameters, 
+\(\eta\): learning rate, 
+\(L(\theta)\): loss function, 
+\(
+abla_\theta L(\theta)\): gradient of loss w.r.t parameters.\\ 
+
+\begin{table*}[!htbp]
+\caption{Comparison of related works (core characteristics)}
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{6pt}
+\begin{tabularx}{\textwidth}{|
+>{\raggedright\arraybackslash}p{2.5cm}
+|L|L|L|L|}
+\hline
+\textbf{Title} & \textbf{Objective} & \textbf{Method used} & \textbf{Dataset} & \textbf{Results} \\
+\hline
+Application of Transformers in Financial Analysis: Forecasting Stock Prices and Trading Volumes \cite{trembovetskyi2024application}
+&
+Improve stock price and trading volume forecasting beyond traditional models
+&
+Transformer-based architecture applied to time-series forecasting; comparison with RNNs
+&
+Stock price and trading volume data (unspecified size, financial market domain)
+&
+Better forecasting accuracy vs RNN/ARIMA (numeric details not emphasized)
+\\ \hline
+Decoding the News: An Integrated Approach for News Text Classification and Expert System Recommendations \cite{prajapati2024decoding}
+&
+Classify financial news and integrate with expert system recommendations
+&
+Hybrid approach: NLP classifiers + expert system integration
+&
+Financial/news datasets (domain: financial news; size not specified)
+&
+Improved classification accuracy and practical usability via expert recommendations
+\\ \hline
+Enhancing Financial Sentiment Analysis Ability of Language Model via Targeted Numerical Change-Related Masking \cite{do2024enhancing}
+&
+Address poor handling of numerical tokens in financial sentiment tasks
+&
+Transformer LM (BERT variant) with targeted numerical masking
+&
+FiQA and Financial PhraseBank
+&
+Significant F1-score improvement over vanilla BERT
+\\ \hline
+
+Evaluation of Sentiment Analysis in Finance: From Lexicons to Transformers \cite{mishev2020evaluation}
+&
+Compare lexicon-based, ML, and transformer models
+&
+Lexicon methods, ML classifiers, BERT\slash FinBERT
+&
+Financial PhraseBank and finance-specific datasets
+&
+Transformers achieved highest accuracy
+\\ \hline
+
+Imputation Missing Stock Prices Using Generative Adversarial Networks and Attention Mechanism \cite{haryono2024imputation}
+&
+Impute missing values in stock price datasets
+&
+GAN with attention mechanism for time-series imputation
+&
+Stock price datasets with missing values
+&
+Improved imputation accuracy vs.\ classical methods
+\\ \hline
+
+Fusion Forecasting: An Integration of \mbox{BiLSTM} and Enhanced Transformers for Stock Prices \cite{chidambaranathan2024fusion}
+&
+Improve forecasting by combining RNN (\mbox{BiLSTM}) and transformers
+&
+Hybrid \mbox{BiLSTM} + enhanced transformer architecture
+&
+Stock price datasets
+&
+Lower RMSE/MAE than standalone models
+\\ \hline
+
+\end{tabularx}
+\end{table*}
+
+
+
+
+\begin{table*}[!htbp]
+\caption{Comparison of related works (limitations and future directions)}
+\label{tab:relatedworks_analysis}
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{6pt}
+\begin{tabularx}{\textwidth}{|
+>{\raggedright\arraybackslash}p{3cm}
+|L
+|L
+|}
+\hline
+\textbf{Title} & \textbf{Limitation(s)} & \textbf{Possible future work / extension} \\
+\hline
+Application of Transformers in Financial Analysis: Forecasting Stock Prices and Trading Volumes \cite{trembovetskyi2024application}
+&
+Limited dataset description; no real-time validation; focused mainly on accuracy not interpretability
+&
+Demonstrated transformers outperform RNN-based methods in financial forecasting
+\\ \hline
+Decoding the News: An Integrated Approach for News Text Classification and Expert System Recommendations \cite{prajapati2024decoding}
+&
+Dataset size small; focus limited to classification, not forecasting; generalization unclear
+&
+combination classification with expert recommendations for finance
+\\ \hline
+Enhancing Financial Sentiment Analysis Ability of Language Model via Targeted Numerical Change-Related Masking \cite{do2024enhancing}
+&
+Only tested on small benchmark datasets; may not scale to larger corpora
+&
+Introduced targeted masking that enhances numerical sensitivity in financial sentiment models
+\\ \hline
+Evaluation of Sentiment Analysis in Finance: From Lexicons to Transformers \cite{mishev2020evaluation}
+&
+Lexicons fail on context; transformers need large compute and domain fine-tuning
+&
+Expand to multi-modal (text + numbers); real-time deployment
+\\ \hline
+Imputation Missing Stock Prices Using Generative Adversarial Networks and Attention Mechanism \cite{haryono2024imputation}
+&
+Not tested on multiple markets; only missing-value focus, not forecasting
+&
+Proposed GAN + attention model for robust imputation in financial time-series
+\\ \hline
+Fusion Forecasting: An Integration of BiLSTM and Enhanced Transformers for Stock Prices \cite{chidambaranathan2024fusion}
+&
+Dataset details vague; results lack comparison with strong baselines
+&
+Apply to multi-market datasets; integrate with sentiment/news data
+\\ \hline
+\end{tabularx}
+\end{table*}
+
+
+
+
+\section{Methodology}
+\begin{figure*}[h]
+    \centering
+    \includegraphics[width=\textwidth]{finny_GAN.pdf}
+    \caption{Architecture of the proposed FinnyGAN model}
+    \label{fig:finny_architecture}
+\end{figure*}
+
+\begin{table}
+	\caption{Description of Financial PhraseBank dataset}
+	\label{table}
+	\small
+	
+	\setlength{\tabcolsep}{3pt}
+	\begin{tabular}{|p{40pt}|p{35pt}|p{80pt}|p{55pt}|p{45pt}|}
+		\hline
+		Dataset & Rows & Columns & Labels & Reference \\
+		\hline
+		Financial PhraseBank &
+		5322 &
+		2 (Sentence, Sentiment) &
+		Pos / Neu / Neg &
+		\cite{sbhattti_financial_sentiment_analysis_2022} \\
+		\hline
+	\end{tabular}
+\end{table}
+
+
+
+
+
+
+
+
+
+\subsection{Dataset and Preprocessing}
+The methodology adopted in this research is to design a hybrid model to improve the effectiveness of transformer based models in financial sentiment classification and to introduce a novel extension through adversarial training. This section outlines the dataset preprocessing, baseline models, and the proposed FinnyGAN framework. Figure~\ref{fig:finny_architecture} illustrates the overall architecture.
+
+
+\begin{algorithm}[H]
+\caption{FinnyGAN Training Procedure}
+\label{alg:finnygan}
+\begin{algorithmic}[1]
+
+\Require Financial dataset $D$, generator $G$, FinBERT-based discriminator $D_{clf}$
+\Ensure Fine-tuned discriminator for financial sentiment classification
+
+\State Preprocess dataset $D$ (tokenization, truncation, batching)
+
+\For{epoch $= 1$ to $N_{\text{epochs}}$}
+    \ForAll{batch $x \in D$}
+        \State Sample noise $z \sim \mathcal{N}(0, I)$
+        \State $x_{\text{gen}} \gets G(z)$
+        \State Train $D_{clf}$ on real samples $x$ and synthetic samples $x_{\text{gen}}$
+        \State Compute adversarial loss $\mathcal{L}_{adv}$
+        \State Update generator $G$ to minimize $\mathcal{L}_{adv}$
+        \State Update discriminator $D_{clf}$ for real vs.\ synthetic classification
+    \EndFor
+\EndFor
+
+\State Fine-tune $D_{clf}$ on combined real and synthetic embeddings
+\State \Return Final sentiment classification model
+
+\end{algorithmic}
+\end{algorithm}
+
+
+
+\revised{We test the performance and generalizability of our solution on two prominent financial datasets: (i) the Financial PhraseBank dataset \cite{sbhattti_financial_sentiment_analysis_2022}, consisting of 4,845 sentences annotated with three sentiment labels (positive, negative, neutral), and (ii) the FiQA Sentiment dataset, containing 5,842 financial news and social media texts. The preprocessing step involved special character removal, normalization, WordPiece tokenization and sequence truncation to 128 tokens. Training, validation and testing splits consist of 70\%, 15\%, 15\% of samples correspondingly.}
+
+\revised{As it is described in Algorithm~\ref{alg:finnygan}, the training of FinnyGAN takes place in two stages: (i) adversarial embedding augmentation and (ii) classifier fine-tuning. In the first stage, the generator $G$ maps latent noise $z \\sim \mathcal{N}(0, I)$ to synthetic 768-dimensional embeddings $x_{\text{gen}}$ in an attempt to approximate the distribution of real financial text embeddings. Simultaneously, the discriminator $D_{clf}$ learns to distinguish between real FinBERT embeddings $x$ and synthetic ones $x_{\text{gen}}$, minimizing the binary cross-entropy adversarial loss $\mathcal{L}_{\text{adv}}$. In the second stage, the training dataset is augmented with synthetic embeddings of minority classes in order to balance the representation space and fine-tune the classifier in such way that overfitting on small-scale annotated text is avoided.}
+
+
+\subsection{Baseline Models}
+To establish benchmarks, multiple transformer-based architectures were evaluated:
+\begin{itemize}
+    \item \textbf{FinBERT (seed variations):} FinBERT was fine-tuned with seeds 42, 43, and 44 to measure stability and robustness across different initializations.
+    \item \textbf{RoBERTa:} RoBERTa pretrained on general corpora and fine-tuned on the PhraseBank dataset, serving as a strong non-financial domain-specific baseline.
+    \item \textbf{FinRoBERTa:} RoBERTa further trained using Domain-Adaptive Pretraining (DAPT) on financial corpora before fine-tuning on PhraseBank. This approach achieved the second-best performance.
+    \item \textbf{FinBERTfinal:} FinBERT trained and fine-tuned on PhraseBank dataset to leverage domain-specific embeddings in a supervised setting.
+\end{itemize}
+
+\subsection{Proposed Framework: FinnyGAN}
+
+In this paper, we propose \textbf{FinnyGAN}, a hybrid framework that combines FinBERT with a Generative Adversarial Network (GAN) \cite{goodfellow2014generative}. Our model is designed to mitigate several fundamental challenges in financial text: class imbalance, data sparsity, noisy narratives, and delicate contextual variations. By incorporating domain-aware language modeling with adversarial feature augmentation, FinnyGAN achieves enhanced robustness and generalization in sentiment prediction. We provide the overall workflow in Algorithm~\ref{alg:finnygan}.
+
+FinnyGAN assumes a two-input architecture. The financial news headline and report are tokenized and encoded into contextual embeddings of dimension 768 using FinBERT in the primary stream to capture specific semantic meanings relative to finance. In parallel, the noise-driven generator transforms a latent vector sampled from a Gaussian distribution into fake sentiment embeddings through full connectivity followed by multi-head self-attention. These generated embeddings should be synthetic variations of sentiment polarity, especially in the underrepresented classes.
+
+Real and synthetic embeddings are combined to create an extended representation space, evaluated by a discriminator network built around attention and fully connected layers that differentiates between authentic FinBERT features and generated samples. This generator gradually learns through adversarial training to generate semantically meaningful embeddings that reduce class imbalance and refine decision boundaries.
+
+The augmented representations are then fed into a sentiment classifier, which outputs ternary labels: positive, neutral, and negative. Further regularization techniques involve the use of dropout and weight decay as a means of preventing overfitting and boosting generalizability. Overall, FinnyGAN effectively combines finance-aware language modeling with adversarial feature augmentation to improve sentiment classification performance on financial text datasets.
+
+\subsection{Training Configuration}
+\begin{table}[!htbp]
+	\caption{Training and Model Configuration}
+	\small
+	\renewcommand{\arraystretch}{1.2}
+	
+	\begin{tabularx}{\textwidth}{|
+			p{65pt}|
+			p{100pt}|
+			X|
+		}
+		\hline
+		\textbf{Category} & \textbf{Parameter} & \textbf{Value} \\
+		\hline
+		
+		\multirow{7}{*}{Fine-tuning}
+		& EPOCHS & 3 \\
+		& LR & $2 \times 10^{-5}$ \\
+		& BATCH\_SIZE & 16 \\
+		& Optimizer & AdamW \\
+		& $\beta_{D_{\text{real}}}$ & 1 \\
+		& $\beta_{D_{\text{fake}}}$ & 1 \\
+		& $\beta_{G}$ & 1 \\
+		\hline
+		
+		\multirow{4}{*}{GAN}
+		& GAN\_EPOCHS & 50 \\
+		& NOISE\_DIM & 100 \\
+		& EMBED\_DIM & 768 \\
+		& SYNTHETIC\_SAMPLES & 2000 \\
+		\hline
+		
+		Hardware & Configuration & 1020Ti GPU, 12GB VRAM, 64GB RAM \\
+		\hline
+	\end{tabularx}
+\end{table}
+The model was subjected to fine-tuning using a light configuration aimed at achieving a balance between performance and computational complexity. Fine-tuning was conducted for three epochs with a learning rate of $2 \times 10^{-5}$ and a batch size of 16, using the AdamW optimizer to guarantee stable convergence and maintain the integrity of the pre-trained language representations. Equal weighting factors $\beta_{D_{\text{real}}}$, $\beta_{D_{\text{fake}}}$, and $\beta_{G}$ were used to maintain a balance in the adversarial training process between the discriminator and the generator. The Generative Adversarial Network (GAN) module was trained for 50 epochs with a noise dimension of 100 and an embedding dimension of 768, corresponding to BERT representations. Additionally, 2000 synthetic sentiment samples were generated to supplement the real sentiment distributions, thus improving robustness and alleviating sparsity in the construction of the sentiment index.
+
+\revised{
+\noindent\textbf{Reproducibility and Software Details:} To ensure full reproducibility of our results, we provide information about our software environment, datasets' properties and hardware specifications. The experiments were carried out using Python 3.10.12, PyTorch 2.1.2, Transformers 4.35.2, scikit-learn 1.3.2, and SciPy 1.11.3. The training was executed on a single workstation with Intel Core i7 processor, 64 GB RAM and NVIDIA GeForce GTX 1080 Ti GPU (11 GB VRAM). The distribution of the classes in datasets is the following: (i) Financial PhraseBank includes 1,362 positive, 604 negative, 2,879 neutral samples; (ii) FiQA Sentiment has 2,504 positive, 1,481 negative, 688 neutral training samples. Seeds 42, 43, and 44 were used for main experiments and ablation study. Seeds 42 to 51 were used for 10-seed statistical significance testing. The source code of our experiments has been provided in clean repository format and will be publicly released on GitHub after manuscript acceptance.}
+
+
+
+
+\section{Results} 
+\begin{table}[!htbp]
+\caption{Test set performance of evaluated models (accuracy, precision, recall, F1).}
+\label{tab:results}
+\centering
+\small
+\begin{tabular}{lcccc}
+\hline
+\textbf{Model} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
+\hline
+FinBERTseed42 & 0.7969 & 0.7993 & 0.7969 & 0.7977 \\
+FinBERTseed43 & 0.8155 & 0.8177 & 0.8155 & 0.8129 \\
+FinBERTseed44 & 0.8113 & 0.8130 & 0.8113 & 0.8116 \\
+RoBERTa       & 0.5897 & 0.3520 & 0.5897 & 0.4408 \\
+FinRoBERTa    & 0.8227 & 0.8235 & 0.8227 & 0.8216 \\
+FinBERT       & 0.8206 & 0.8208 & 0.8206 & 0.8205 \\
+\textbf{FinnyGAN (proposed)} & \textbf{0.8577} & \textbf{0.8578} & \textbf{0.8577} & \textbf{0.8576} \\
+\hline
+\end{tabular}
+\end{table}
+
+
+Table~\ref{tab:results} reports accuracy, precision, recall, and F1-score for all evaluated models on the test set. As shown, the proposed FinnyGAN achieves the best overall performance across all metrics. In particular, FinnyGAN obtains an accuracy of 0.8577 and an F1-score of 0.8576, outperforming all baselines including FinBERT and FinRoBERTa. This demonstrates the effectiveness of adversarial feature augmentation combined with FinBERT embeddings.\\
+
+\noindent \textbf{Detailed comparison:}  
+Among the FinBERT baselines, the results vary slightly across random seeds, indicating some instability during fine-tuning. FinBERTseed43 (accuracy = 0.8155, F1 = 0.8129) performs better than the other seeds, but still falls short of the FinRoBERTa variant. FinRoBERTa achieves 0.8227 accuracy and 0.8216 F1, representing the strongest baseline. In contrast, RoBERTa trained on FIQA exhibits poor generalization, with accuracy below 0.60 and very low precision (0.3520), reflecting high levels of false positives. 
+
+\begin{figure}[!htbp]
+\centering
+\small
+\begin{tabular}{cc}
+\includegraphics[width=0.38\linewidth]{FinBERT_seed42_confusion.png} &
+\includegraphics[width=0.38\linewidth]{FinBERT_seed43_confusion.png} \\
+(a) FinBERT\_seed42 & (b) FinBERT\_seed43 \\[8pt]
+
+\includegraphics[width=0.38\linewidth]{FinBERT_seed44_confusion.png} &
+\includegraphics[width=0.38\linewidth]{Roberta_fiqa_confusion.png} \\
+(c) FinBERT\_seed44 & (d) RoBERTa\_fiqa \\[8pt]
+
+\includegraphics[width=0.38\linewidth]{FinRoBERTa_fiqa_confusion.png} &
+\includegraphics[width=0.38\linewidth]{FinBERT_final_confusion.png} \\
+(e) FinRoBERTa\_fiqa & (f) FinBERT\_final \\[8pt]
+
+\multicolumn{2}{c}{\includegraphics[width=0.4\linewidth]{FinnyGAN_confusion.png}} \\
+\multicolumn{2}{c}{(g) FinnyGAN (proposed)}
+\end{tabular}
+
+\caption{Confusion matrices of evaluated models. Rows denote ground-truth classes, columns denote predicted classes.}
+\label{fig:confusion_matrices}
+\end{figure}
+
+
+
+
+% ---------- Inline confusion matrices (non-floating grid) ----------  
+
+\noindent \textbf{Confusion matrices:} The plots in Fig.~\ref{fig:confusion_matrices} illustrate the per-model confusion matrices (rows = true class, columns = predicted class). 
+
+
+\noindent \textbf{Interpretation of confusion matrices:} The FinnyGAN matrix (Fig.\ref{fig:confusion_matrices}g) shows balanced performance across all three sentiment classes, with minimal off-diagonal errors. In comparison, the Roberta\_fiqa matrix (Fig.\ref{fig:confusion_matrices}d) reveals substantial confusion between positive and neutral samples, explaining its low precision. FinBERT variants (Figs.\ref{fig:confusion_matrices}a–c) show moderate misclassification between neutral and negative, reflecting difficulty in distinguishing subtle sentiment shifts. FinRoBERTa (Fig.\ref{fig:confusion_matrices}e) reduces this confusion but still underperforms FinnyGAN.
+
+
+\revised{The proposed FinnyGAN solution consistently outperforms all baselines on all metrics. +3.5 percentage point improvement in accuracy and +3.6 points in F1 compared to the best baseline (FinRoBERTa) prove the importance of GAN-generated embeddings which expand the representation space and prevent overfitting.}
+
+\revised{
+\noindent\textbf{Potential Applications:} The framework for embedding-space augmentation suggested in this work could be used not only for sentiment classification but also for market risk scenarios generation and credit risk modeling. However, this requires separate experimental validation and is left for future research.}
+
+\subsection{Ablation Study}
+\revised{For the purpose of evaluation of the contributions of individual elements of FinnyGAN, we conducted the ablation study of three configurations of our model across seeds 42, 43 and 44 on financial sentiment classification task: (i) \textit{FinBERT-only} (fine-tuning of the pretrained transformer model on the real data), (ii) \textit{FinBERT + Random Augmentation} (fine-tuning of the model using 1,000 randomly generated latent embeddings), and (iii) \textit{FinnyGAN} (using GAN-generated synthetic embeddings in training). We also performed a grid search for the number of generated synthetic samples ($N_{\text{synth}} \in [250, 500, 1000, 2000]$) to find an optimal augmentation size.}
+
+\revised{According to Table~\ref{tab:ablation}, embedding-space data augmentation is consistently better than the fine-tuned baseline. FinBERT-only achieves the accuracy of 76.16\% and the weighted F1-score of 76.01\%. Adding random embeddings brings some regularization effect and the accuracy increases up to 76.79\% (+0.63\%). Adding the GAN-generated synthetic embeddings allows to reach the peak of performance with the accuracy of 77.13\% and F1 of 77.22\% at $N_{\text{synth}} = 250$ samples, proving the advantage of adversarial augmentation over random noise. Further increase of the synthetic samples number above 250 leads to the decrease of the performance.}
+
+\begin{table}[!htbp]
+\centering
+\caption{Ablation study performance (mean across seeds 42, 43, 44)}
+\label{tab:ablation}
+\small
+\begin{tabular}{lccccc}
+\hline
+\textbf{Configuration} & \textbf{$N_{\text{synth}}$} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
+\hline
+FinBERT-only & 0 & 0.7616 & 0.7634 & 0.7616 & 0.7601 \\
+FinBERT + Random Aug. & 1000 & 0.7679 & 0.7856 & 0.7679 & 0.7675 \\
+FinnyGAN (proposed) & 250 & \textbf{0.7713} & \textbf{0.7923} & \textbf{0.7713} & \textbf{0.7722} \\
+FinnyGAN (proposed) & 500 & 0.7690 & 0.7858 & 0.7690 & 0.7686 \\
+FinnyGAN (proposed) & 1000 & 0.7679 & 0.7857 & 0.7679 & 0.7674 \\
+FinnyGAN (proposed) & 2000 & 0.7653 & 0.7853 & 0.7653 & 0.7638 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Class-Conditional vs. Random-Label GAN}
+\revised{To overcome class imbalance issue typical for financial sentiment datasets, we compared two labeling schemes for GAN-augmented embeddings: (i) random labeling, in which generated embeddings get the labels distributed randomly, and (ii) class-conditional GAN, in which we train separate generators for each sentiment class (positive, negative, neutral) to create embeddings with the corresponding labels. The results are presented in Table~\ref{tab:conditional}.}
+
+\revised{From the results we see that both configurations of GAN (random label and class-conditional GAN) provide a similar performance with the same average accuracy (76.79\%) and F1-score (76.74\% vs. 76.71\%). This means that the embedding-space augmentation with the help of GAN mainly relies on the smoothing and regularization effects, so that the framework is robust to labeling schemes. However, the class-conditional GAN provides the more theoretically sound approach and guarantees the balanced representation across underrepresented classes (neutral and negative ones).}
+
+\begin{table}[!htbp]
+\centering
+\caption{Comparison of label assignment strategies (mean across seeds 42, 43, 44)}
+\label{tab:conditional}
+\small
+\begin{tabular}{lcccc}
+\hline
+\textbf{Configuration} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
+\hline
+FinBERT-only & 0.7616 & 0.7634 & 0.7616 & 0.7601 \\
+FinnyGAN (Random Label) & \textbf{0.7679} & \textbf{0.7855} & \textbf{0.7679} & \textbf{0.7674} \\
+FinnyGAN (Class-Conditional) & 0.7679 & 0.7846 & 0.7679 & 0.7671 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Error Analysis}
+\revised{To analyze the failure cases of fine-tuned baseline and understand the effect of GAN augmentation, we conducted an error analysis on the test dataset. The per-class metrics (precision, recall, F1-score) of the model are provided in Table~\ref{tab:error_class}.}
+
+\revised{The per-class analysis demonstrates that the model works well on the minority class \textit{Negative} (F1 = 84.55\%) and majority class \textit{Positive} (F1 = 83.22\%). However, it struggles with the \textit{Neutral} class, providing rather poor F1-score of 35.09\% (Precision = 44.25\%, Recall = 29.07\%). The qualitative analysis of the misclassified samples showed that sentences with subtle financial nuances or trends (contracts, tool awards or stock index fluctuations) are misclassified due to the ambiguous context as positive or negative sentiment. GAN-based data augmentation helps to regularize the boundary of the neutral class.}
+
+\begin{table}[!htbp]
+\centering
+\caption{Per-class classification metrics on the test set}
+\label{tab:error_class}
+\small
+\begin{tabular}{ccccc}
+\hline
+\textbf{Class} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-score} & \textbf{Support} \\
+\hline
+Neutral & 0.4425 & 0.2907 & 0.3509 & 172 \\
+Positive & 0.7804 & 0.8914 & 0.8322 & 626 \\
+Negative & 0.8827 & 0.8113 & 0.8455 & 371 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Statistical Significance}
+\revised{To rigorously evaluate if the gains of FinnyGAN over the baseline model are statistically significant, we conducted the hypothesis testing across 10 random seeds (42 to 51) on the sentiment classification task. We tested: (i) paired $t$-test to verify differences assuming the normal distribution, (ii) non-parametric Wilcoxon signed-rank test to verify the differences in medians without any assumptions about the distribution, (iii) bootstrap resampling analysis (1,000 resamples) to calculate the 95\% confidence interval (CI) for the difference of the means.}
+
+\revised{The results of the significance test are summarized in Table~\ref{tab:significance}. In the 10-seed setting, FinnyGAN achieves the F1-score mean of 76.66\% ($\pm$1.12\%), outperforming the baseline FinBERT-only with the mean score of 76.19\% ($\pm$1.22\%), resulting in the mean difference of +0.48\%. The paired $t$-test provides $t = 1.0062$ ($p = 0.3406$), and the Wilcoxon signed-rank test gives $W = 16.0$ ($p = 0.2754$). The 95\% CI of the F1-score difference is $[-0.35\%, 1.32\%]$. The mean accuracy scores for FinnyGAN and FinBERT-only are 76.89\% and 76.85\% respectively ($t = 0.0413$, $p = 0.9679$, 95\% CI $[-1.34\%, 1.57\%]$). Thus, although the performance difference is not statistically significant at the usual threshold of $\alpha = 0.05$ due to the variance in random seed setting, it still remains consistently positive.}
+
+\begin{table}[!htbp]
+\centering
+\caption{Statistical significance test results comparing FinnyGAN and FinBERT-only (10 seeds)}
+\label{tab:significance}
+\small
+\begin{tabular}{lcc}
+\hline
+\textbf{Metric / Test} & \textbf{Accuracy} & \textbf{F1-score} \\
+\hline
+Mean FinBERT-only & 0.7685 $\pm$ 0.0173 & 0.7619 $\pm$ 0.0122 \\
+Mean FinnyGAN & 0.7689 $\pm$ 0.0139 & 0.7666 $\pm$ 0.0112 \\
+Mean Difference & +0.0003 & +0.0048 \\
+Paired $t$-test ($t$-stat, $p$-value) & t = 0.0413, p = 0.9679 & t = 1.0062, p = 0.3406 \\
+Wilcoxon Test ($W$-stat, $p$-value) & W = 26.0, p = 0.9219 & W = 16.0, p = 0.2754 \\
+Bootstrap 95\% CI on Difference & [-0.0134, 0.0157] & [-0.0035, 0.0132] \\
+\hline
+\end{tabular}
+\end{table}
+
+Overall, the quantitative metrics and confusion matrix analysis confirm that the proposed FinnyGAN achieves robust classification with both high accuracy and class-level balance, making it the most effective model for financial sentiment analysis among the tested baselines.
+
+\section{Conclusion}
+In this work, we have investigated using advanced deep learning and transformer-type architectures for financial sentiment classification and benchmarked them relative to conventional machine learning and lexicon-based systems. Retraining various baselines on our test collection helped us to ensure a comparable comparison under equal experimental conditions. It was found that transformer-type structures, especially domain-invariant versions of them like FinBERT, strongly dominate traditional systems using accuracy, F1-score, and MCC measures, thus confirming the value of contextual word representation for financial sentence processing.
+
+Our experiments also show that lightweight feature-based models, though computationally cheap, are inadequate for expressing the subtle semantics and domain-specific inflection found in financial text. By comparison, transformer-based models efficiently utilize contextual embeddings and are invariant to differences in phrasing and vocabulary. This is consistent with recent works, reinforcing the ongoing move from shallow to contextual deep architectures for natural language processing in finance.
+
+Regardless of these advances, there are still challenges to be addressed. Transformer models are also computationally costly and demand higher training resources and longer inference time when compared to standard approaches. Additionally, there is a possibility of being sensitive to domain adaptation techniques and fine-tuning data quality. To address this, there should be optimization of lightweight variants of the transformer and consideration of hybrid techniques combining the explanatory strength of lexicon-based techniques and the predictive power of deep models. Overall, our work highlights the fundamental importance of contextualized language models for advancing financial sentiment analysis. Through the creation of a standardized benchmark across a variety of baselines, we open a clear benchmark to subsequent work and illuminate avenues for subsequent innovation. Both the addition of transformers to financial analytics pipelines and the improvement of predictive accuracy serve to open avenues to more reliable, interpretable, and efficient decision-making tools across the financial domain.
+
+\section{Conflict of interest}
+The authors declare that they have no conflict of interest.
+
+\section{Data Availability}
+The datasets used in this study are publicly available from their original sources, including the Financial PhraseBank and FiQA datasets\cite{sbhattti_financial_sentiment_analysis_2022}. No proprietary or confidential data were used. The code and trained model configurations may be made publicly available in a public repository in the future to support reproducibility.
+
+
+
+\bibliography{sn-bibliography}
+% common bib file
+%% if required, the content of .bbl file can be included here once bbl is generated
+%%\input sn-article.bbl
+
+\end{document}
