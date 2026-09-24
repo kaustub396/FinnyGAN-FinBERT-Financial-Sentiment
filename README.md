@@ -9,7 +9,7 @@ A research-oriented NLP system that improves financial sentiment classification 
 
 ---
 
-## 🧠 System Architecture
+## System Architecture
 
 The FinnyGAN architecture operates strictly in the continuous 768-dimensional latent representation space:
 1. **Feature Extraction**: Extracts `[CLS]` latent embeddings from a pretrained FinBERT encoder without modifying discrete token sequences.
@@ -18,7 +18,7 @@ The FinnyGAN architecture operates strictly in the continuous 768-dimensional la
 
 ---
 
-## 🚀 Revisions & Enhancements (Review 2 Suite)
+## Revisions & Enhancements (Review 2 Suite)
 
 To address all reviewer concerns with complete empirical transparency, the repository incorporates:
 1. **Class-Conditional Latent GANs**: Dedicated generative models trained per sentiment class (Positive, Negative, Neutral) to prevent label-semantic misalignment.
@@ -29,7 +29,7 @@ To address all reviewer concerns with complete empirical transparency, the repos
 
 ---
 
-## 📂 Repository Structure
+## Repository Structure
 
 ```text
 FinnyGAN-FinBERT-Financial-Sentiment/
@@ -59,6 +59,6 @@ FinnyGAN-FinBERT-Financial-Sentiment/
 
 ---
 
-## 🛠️ Replication Guide
+## Replication Guide
 
 For detailed execution instructions and dependency requirements, please refer to [`code/README.md`](code/README.md).

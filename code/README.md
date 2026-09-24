@@ -4,7 +4,7 @@ This directory contains the Python scripts for replicating all empirical evaluat
 
 ---
 
-## 📂 Directory Structure
+## Directory Structure
 
 | Script | Description | Relevant Section in Paper |
 | :--- | :--- | :--- |
@@ -18,7 +18,7 @@ This directory contains the Python scripts for replicating all empirical evaluat
 
 ---
 
-## ⚙️ Environment & Dependencies
+## Environment & Dependencies
 
 * **Python**: 3.10.12
 * **PyTorch**: 2.1.2 (CUDA 12.1)
@@ -33,7 +33,7 @@ pip install -r requirements.txt
 
 ---
 
-## 🚀 Execution Instructions
+## Execution Instructions
 
 1. Activate your virtual environment or conda environment:
    ```bash

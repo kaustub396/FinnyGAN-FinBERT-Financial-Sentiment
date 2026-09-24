@@ -17,7 +17,7 @@ A research-oriented NLP system that improves financial sentiment classification 
 
 ---
 
-## 🧠 System Architecture
+## System Architecture
 
 ![FinnyGAN Architecture](figures/finny_GAN.pdf)
 
@@ -38,7 +38,7 @@ This avoids grammatical issues of text GANs while focusing on semantic diversity
 
 ---
 
-## 📈 Results
+## Results
 
 | Model | Accuracy | Precision | Recall | F1-score |
 |------|----------|-----------|--------|----------|
@@ -49,7 +49,7 @@ This avoids grammatical issues of text GANs while focusing on semantic diversity
 
 ---
 
-## ⚠️ Limitations (Original Version)
+## Limitations (Original Version)
 - Synthetic embeddings are weakly labeled (random sentiment assignment).
 - GAN is unconditional (not class-aware).
 - Performance variance is expected due to GAN instability.
@@ -58,7 +58,7 @@ This avoids grammatical issues of text GANs while focusing on semantic diversity
 
 ---
 
-## 🚀 Future Work
+## Future Work
 - Conditional GAN for label-aware embedding synthesis.
 - Pseudo-labeling of synthetic samples.
 - Diffusion-based embedding generation.
