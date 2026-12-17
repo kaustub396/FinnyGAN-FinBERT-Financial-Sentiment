@@ -1,0 +1,7 @@
+idx,text,true_label,pred_finbert,pred_finnygan,finnygan_conf,outcome
+53,@BULLYA @pollux654321 My 50 $KORS 80 Calls are going to b a Blessing for my Daughters tuition!,Positive,Neutral,Positive,0.37042757868766785,Helped
+100,Chime Communications Set To Be Acquired By WPP And Providence,Positive,Neutral,Positive,0.4970638155937195,Helped
+298,Status : Agreed,Neutral,Positive,Neutral,0.5030102133750916,Helped
+711,"UPDATE 1-SABMiller 2nd-quarter underlying sales rise, forex impacts margins",Neutral,Positive,Positive,0.9675003290176392,Both Wrong
+262,`` These developments partly reflect the government 's higher activity in the field of dividend policy . '',Neutral,Positive,Positive,0.9649816751480103,Both Wrong
+302,The solutions will be used for upgrading the networks of a Russian MSO in 37 different cities in Russia .,Positive,Neutral,Neutral,0.9639651775360107,Both Wrong

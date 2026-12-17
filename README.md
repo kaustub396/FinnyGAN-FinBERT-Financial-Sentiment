@@ -1,31 +1,28 @@
-# FinnyGAN: GAN-Augmented FinBERT for Financial Sentiment Analysis
+# FinnyGAN: GAN-Enhanced Transformer for Financial Sentiment Analysis
 
-A research-oriented NLP system that improves financial sentiment classification by augmenting FinBERT with GAN-generated synthetic embeddings directly in latent representation space.
+A research-oriented NLP framework that regularizes financial sentiment classification by augmenting frozen 768-dimensional FinBERT `[CLS]` embeddings with class-conditional Generative Adversarial Networks (GANs) directly in latent representation space.
 
 **Domain:** FinTech / Quantitative NLP  
-**Techniques:** Transformers, Class-Conditional GANs, Embedding-Space Representation Learning  
-**Datasets:** FiQA & Financial PhraseBank  
+**Techniques:** Transformers, Class-Conditional GANs, Domain-Adaptive Pre-Training (DAPT), Embedding-Space Regularization  
+**Datasets:** Financial PhraseBank (`4,846` sentences) & Clean Consolidated Corpus (`4,805` zero-conflict texts)  
 **Manuscript:** *Neural Computing and Applications* (Springer Nature, Manuscript ID: NCAA-D-26-00208)
 
 ---
 
 ## System Architecture
 
-The FinnyGAN architecture operates strictly in the continuous 768-dimensional latent representation space:
-1. **Feature Extraction**: Extracts `[CLS]` latent embeddings from a pretrained FinBERT encoder without modifying discrete token sequences.
-2. **Generative Augmentation**: Synthesizes minority-class embeddings in latent space using class-dedicated Generators and Discriminators.
-3. **Classifier Fine-Tuning**: Trains the downstream classification head on the combined distribution of authentic and synthetic embeddings.
+The FinnyGAN framework separates representation extraction from adversarial feature synthesis in continuous 768-D latent space:
+1. **Frozen Latent Extraction**: Extracts static `[CLS]` embeddings (`dim = 768`) from an index-aligned `yiyanghkust/finbert-tone` encoder without modifying discrete text tokens.
+2. **Class-Conditional Synthesis**: Trains dedicated 3-layer MLP generator--discriminator pairs $\{G_c, D_c\}$ per class (`Negative`, `Neutral`, `Positive`) from 100-D Gaussian noise strictly on the training split.
+3. **Downstream Classification**: Pools authentic training embeddings with fixed synthetic latents ($N_{\text{synth}} = 1{,}000$ total, proportional to class priors) to train a 2-layer MLP classifier head ($768 \to 256 \to 3$, Algorithm 1), alongside matched end-to-end transformer benchmarks (Table 5).
 
 ---
 
-## Revisions & Enhancements (Review 2 Suite)
+## Key Components & Benchmarks
 
-To address all reviewer concerns with complete empirical transparency, the repository incorporates:
-1. **Class-Conditional Latent GANs**: Dedicated generative models trained per sentiment class (Positive, Negative, Neutral) to prevent label-semantic misalignment.
-2. **Augmentation Baselines Comparison**: Comprehensive benchmarking against classical (SMOTE, Mixup) and generative (VAE) embedding augmentation techniques.
-3. **Computational Efficiency Profiling**: Empirical profiling of wall-clock training time, processor utilization (CPU/GPU), and peak VRAM consumption across all augmentation regimes.
-4. **10-Seed Statistical Verification**: Rigorous hypothesis testing across 10 random seeds (42–51) via paired $t$-tests, Wilcoxon signed-rank tests, and 1,000-resample bootstrap 95% confidence intervals.
-5. **Per-Class Error & Boundary Dynamics**: Systematic audit of classification boundaries, confusion matrices, and the neutral-class ambiguity bottleneck.
+- **Zero-Leakage Dataset Curation**: Reconciles the 5,842-row multi-source compilation (`5,322` unique strings) by removing `514` contradictory-label text groups (`1,028` rows), `9` consistent duplicates, and `169` raw cross-split leaked strings, followed by TF-IDF ($\ge 0.90$) `StratifiedGroupKFold` splitting (`3,362 / 483 / 960`) alongside standalone Financial PhraseBank (`3,391 / 485 / 970`).
+- **Matched Transformer Evaluation (Table 5)**: Identical splits, aligned labels (`[2, 0, 1]`), isolated RNG (`fork_rng`), and `AdamW(lr=2e-5, epochs=3)` across `RoBERTa-base`, `FinRoBERTa` (`DAPT`, achieving `0.8192` PhraseBank / `0.9101` Consolidated accuracy), `FinBERT-only`, `FinBERT+RandomAug`, and two-stage `FinnyGAN-CC (E2E)`.
+- **10-Seed Augmentation, Ablation & Significance Benchmarks (Tables 6--12)**: Evaluates Algorithm 1 across deterministic seeds `42--51` against `SMOTE`, `Mixup`, `VAE`, `RandomAug`, and `FinnyGAN-RandomLabel` (`FinnyGAN-CC (1,000)` improves accuracy over `FinBERT-only` at `0.8293 vs. 0.8251`, $p = 0.0071$, and weighted-F1 at `0.8266 vs. 0.8212`, $p = 0.0025$), plus solo GPU compute/VRAM benchmarks and per-class error analysis highlighting the minority Negative recall bottleneck (`50.00%`, $F_1 = 0.5905$, $N = 62$).
 
 ---
 
@@ -34,31 +31,39 @@ To address all reviewer concerns with complete empirical transparency, the repos
 ```text
 FinnyGAN-FinBERT-Financial-Sentiment/
 ├── code/
-│   ├── class_conditional_gan.py    # Main class-conditional FinnyGAN pipeline
-│   ├── ablation_study.py           # Ablation sweep across synthetic sample sizes
-│   ├── augmentation_baselines.py   # SMOTE, Mixup, VAE vs. FinnyGAN benchmarks
-│   ├── compute_efficiency.py       # Wall-clock, CPU/GPU & VRAM profiling
-│   ├── statistical_tests.py        # 10-seed paired t-test, Wilcoxon & bootstrap
-│   ├── error_analysis.py           # Per-class metrics & misclassification audit
-│   ├── requirements.txt            # Pinned environment dependencies
-│   └── README.md                   # Step-by-step replication guide
+│   ├── prepare_datasets.py              # Dataset provenance, deduplication & TF-IDF leakage audit
+│   ├── finnygan_core.py                 # Shared GANs, aligned FinBERT loader, fork_rng & Paradigm A/B trainers
+│   ├── consolidated_experiments.py      # Consolidated Corpus suite (Tables 6-12 & error analysis)
+│   ├── consolidated_10seed_suite.py     # 10-seed (42-51) Table 6 & Table 8 extensions
+│   ├── matched_transformer_benchmarks.py# Matched Table 5 E2E & PhraseBank benchmarks + Seed-42 CMs
+│   ├── requirements.txt                 # Environment dependencies
+│   └── README.md                        # Replication instructions
 ├── data/
-│   ├── ablation_results.csv        # Ablation study raw results
-│   ├── augmentation_baselines.csv  # Augmentation baselines metrics (Table 8)
-│   ├── compute_efficiency.csv      # Compute & memory benchmarks (Table 9)
-│   ├── conditional_gan_results.csv # Class-conditional evaluation results
-│   ├── error_analysis.csv          # Per-class error breakdown data
-│   └── statistical_significance.csv# 10-seed hypothesis test data (Table 10)
+│   ├── phrasebank_{train,val,test}.csv  # Clean Financial PhraseBank split (3,391 / 485 / 970)
+│   ├── consolidated_{train,val,test}.csv# Zero-leakage Consolidated Corpus split (3,362 / 483 / 960)
+│   ├── dataset_audit_report.json        # Machine-readable deduplication & similarity audit metrics
+│   ├── table5_*.csv                     # Matched E2E & PhraseBank 10-seed frozen summaries
+│   ├── augmentation_baselines_10seed_clean*.csv
+│   ├── ablation_10seed_clean*.csv
+│   ├── conditional_*clean*.csv
+│   ├── statistical_significance_clean.csv
+│   ├── compute_efficiency_clean*.csv
+│   ├── error_analysis_clean.csv
+│   └── qualitative_examples_clean.csv
 └── figures/
-    ├── ablation_chart.png          # Synthetic volume ablation curves
-    ├── conditional_gan_comparison.png # Comparison against baseline
-    ├── error_analysis.png          # Per-class performance & error plots
-    ├── significance_boxplot.png    # 10-seed distribution boxplots
-    └── finny_GAN.png               # Conceptual architectural schema
+    ├── finny_GAN.png                    # FinnyGAN architecture schematic
+    ├── phrasebank_*_seed42_cm.png       # PhraseBank Seed-42 matched confusion matrices
+    ├── consolidated_*_seed42_cm.png     # Consolidated Seed-42 matched confusion matrices
+    ├── augmentation_baselines_10seed_clean.png
+    ├── ablation_chart_clean.png
+    ├── conditional_gan_comparison_clean.png
+    ├── compute_efficiency_clean.png
+    ├── significance_boxplot_clean.png
+    └── error_analysis_clean.png
 ```
 
 ---
 
 ## Replication Guide
 
-For detailed execution instructions and dependency requirements, please refer to [`code/README.md`](code/README.md).
+For step-by-step execution commands and environment details, see [`code/README.md`](code/README.md).

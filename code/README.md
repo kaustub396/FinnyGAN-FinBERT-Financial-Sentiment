@@ -1,32 +1,32 @@
 # FinnyGAN: Experiment Replication Suite
 
-This directory contains the Python scripts for replicating all empirical evaluations and revised experiments of **FinnyGAN: A GAN-Enhanced Transformer Approach for Financial Sentiment Analysis** (*Neural Computing and Applications*, Springer Nature, Manuscript ID: NCAA-D-26-00208).
+This directory contains the Python implementation for replicating all dataset curation checks and experimental benchmarks reported in **FinnyGAN: A GAN-Enhanced Transformer Approach for Financial Sentiment Analysis** (*Neural Computing and Applications*, Springer Nature, Manuscript ID: NCAA-D-26-00208).
 
 ---
 
-## Directory Structure
+## Scripts Overview
 
-| Script | Description | Relevant Section in Paper |
+| Script | Description | Paper Reference |
 | :--- | :--- | :--- |
-| `class_conditional_gan.py` | Full FinnyGAN training pipeline: extracts 768-d FinBERT embeddings, trains class-conditional GANs on minority/majority classes, generates synthetic embeddings ($N_{\text{synth}}=250$), and fine-tunes the classifier. | Section 3.2 & Section 4.1 |
-| `ablation_study.py` | Systematic ablation across FinBERT-only, FinBERT + Gaussian Random Augmentation, and FinnyGAN with sample volume sweep ($N_{\text{synth}} \in [250, 500, 1000, 2000]$). | Section 4.2, Table 7 |
-| `augmentation_baselines.py` | Benchmarks embedding-space augmentation techniques: SMOTE, Mixup, and Variational Autoencoders (VAE) vs. FinnyGAN on FiQA. | Section 4.3, Table 8 |
-| `compute_efficiency.py` | Profiles wall-clock runtime, processor load (CPU/GPU), and peak VRAM allocation across all augmentation methods. | Section 4.3, Table 9 |
-| `statistical_tests.py` | Executes 10-seed (seeds 42–51) stratified cross-run evaluation: paired $t$-tests, Wilcoxon signed-rank tests, and 1,000-resample bootstrap 95% confidence intervals. | Section 4.4, Table 10 |
-| `error_analysis.py` | Detailed per-class precision, recall, and F1 breakdowns, misclassification audit, and analysis of neutral-class boundary ambiguity. | Section 4.5, Table 11 |
-| `requirements.txt` | Pinned Python dependencies for exact environment replication. | Section 3.4 |
+| `prepare_datasets.py` | Deduplicates and decontaminates raw CSVs, resolves conflicting-label texts, clusters TF-IDF ($\ge 0.90$) near-duplicates via `StratifiedGroupKFold`, and writes `data/dataset_audit_report.json`. | Section 3.1, Table 3 |
+| `finnygan_core.py` | Core GAN generator/discriminator modules, `[2, 0, 1]` FinBERT classifier label alignment, `fork_rng` stream isolation, Paradigm A MLP, and Paradigm B E2E trainers. | Section 3, Algorithm 1 |
+| `consolidated_experiments.py` | Executes the unified Algorithm 1 suite on the clean Consolidated Corpus (compute efficiency, baselines, ablations, conditional vs. random-label, 10-seed tests, and error analysis). | Sections 4.1--4.6, Tables 6--12 |
+| `consolidated_10seed_suite.py` | Runs the complete 10-seed (`42--51`) evaluation across all Table 6 augmentation baselines and Table 8 synthetic budgets (`250`, `500`, `1,000`, `2,000`). | Tables 6, 8, 12 |
+| `matched_transformer_benchmarks.py` | Runs matched 3-seed end-to-end comparisons (`RoBERTa-base`, `FinRoBERTa`, aligned `FinBERT-only`, `RandomAug`, `FinnyGAN-CC`) across both datasets plus 10-seed PhraseBank frozen benchmarks. | Section 4, Table 5, Fig. 2 |
+| `requirements.txt` | Python library requirements. | Section 3.4 |
 
 ---
 
-## Environment & Dependencies
+## Verified Execution Environment
 
-* **Python**: 3.10.12
-* **PyTorch**: 2.1.2 (CUDA 12.1)
-* **Transformers**: 4.35.2
-* **scikit-learn**: 1.3.2
-* **SciPy**: 1.11.3
+* **Python**: 3.10.9
+* **PyTorch**: 2.6.0+cu124
+* **Transformers**: 5.13.1
+* **scikit-learn**: 1.7.2
+* **SciPy**: 1.15.3
+* **Hardware**: NVIDIA GeForce GTX 1080 Ti (11 GB VRAM)
 
-To install dependencies:
+Install dependencies:
 ```bash
 pip install -r requirements.txt
 ```
@@ -35,32 +35,21 @@ pip install -r requirements.txt
 
 ## Execution Instructions
 
-1. Activate your virtual environment or conda environment:
-   ```bash
-   conda activate finnygan
-   ```
-2. If running on an air-gapped or offline server with pre-cached models:
-   ```bash
-   export TRANSFORMERS_OFFLINE=1
-   export HF_HUB_OFFLINE=1
-   ```
-3. Run the scripts individually:
-   ```bash
-   # 1. Main Class-Conditional FinnyGAN Pipeline
-   python class_conditional_gan.py
+From the `code/` directory:
 
-   # 2. Ablation Study & Sample Count Optimization
-   python ablation_study.py
+```bash
+# Optional: set offline HuggingFace cache or local FinRoBERTa DAPT checkpoint path
+export HF_HUB_OFFLINE=1
+export FINROBERTA_PATH=/path/to/finroberta-dapt
 
-   # 3. Augmentation Baselines (SMOTE, Mixup, VAE)
-   python augmentation_baselines.py
+# 1. Unified Consolidated Corpus experiments (Tables 6-12 & error analysis)
+python consolidated_experiments.py
 
-   # 4. Computational Efficiency Profiling
-   python compute_efficiency.py
+# 2. Full 10-seed Table 6 & Table 8 benchmarks (Seeds 42-51)
+python consolidated_10seed_suite.py
 
-   # 5. 10-Seed Statistical Hypothesis Testing
-   python statistical_tests.py
+# 3. Matched Table 5 transformer benchmarks across PhraseBank & Consolidated (Seeds 42-44)
+python matched_transformer_benchmarks.py
+```
 
-   # 6. Error & Misclassification Analysis
-   python error_analysis.py
-   ```
+All clean partition files (`data/phrasebank_*.csv` and `data/consolidated_*.csv`) are included directly in `data/`, so benchmark scripts run without needing raw external datasets. To regenerate partitions from raw files, set `FINNYGAN_RAW_DIR` to the directory containing the raw CSVs and run `python prepare_datasets.py`.

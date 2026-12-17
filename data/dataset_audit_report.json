@@ -1,0 +1,87 @@
+{
+  "financial_phrasebank": {
+    "raw_total": 4846,
+    "train_count": 3391,
+    "val_count": 485,
+    "test_count": 970,
+    "exact_duplicates": 0,
+    "cross_split_norm_overlap": 0,
+    "class_counts_total": {
+      "0": 604,
+      "1": 2879,
+      "2": 1363
+    },
+    "class_counts_train": {
+      "0": 422,
+      "1": 2015,
+      "2": 954
+    },
+    "class_counts_val": {
+      "0": 61,
+      "1": 288,
+      "2": 136
+    },
+    "class_counts_test": {
+      "0": 121,
+      "1": 576,
+      "2": 273
+    },
+    "tfidf_near_dups": {
+      "threshold": 0.9,
+      "train_vs_test_near_dups": 0,
+      "val_vs_test_near_dups": 0,
+      "train_vs_val_near_dups": 0,
+      "max_train_test_cosine": 0.6792988679843536,
+      "max_val_test_cosine": 0.5784644477932966,
+      "max_train_val_cosine": 0.5945769535264068
+    }
+  },
+  "consolidated_corpus": {
+    "raw_total": 5842,
+    "raw_train": 4673,
+    "raw_test": 1169,
+    "raw_cross_split_norm_overlap": 169,
+    "unique_exact_texts_5322": 5322,
+    "unique_norm_texts": 5319,
+    "conflicting_label_norm_groups": 514,
+    "conflicting_label_rows_removed": 1028,
+    "consistent_identical_dups_removed": 9,
+    "clean_total": 4805,
+    "near_dup_cluster_merges": 25,
+    "train_count": 3362,
+    "val_count": 483,
+    "test_count": 960,
+    "clean_cross_split_overlap_tr_te": 0,
+    "clean_cross_split_overlap_tr_va": 0,
+    "clean_cross_split_overlap_va_te": 0,
+    "class_counts_total": {
+      "0": 345,
+      "1": 2608,
+      "2": 1852
+    },
+    "class_counts_train": {
+      "0": 253,
+      "1": 1857,
+      "2": 1252
+    },
+    "class_counts_val": {
+      "0": 30,
+      "1": 268,
+      "2": 185
+    },
+    "class_counts_test": {
+      "0": 62,
+      "1": 483,
+      "2": 415
+    },
+    "tfidf_near_dups": {
+      "threshold": 0.9,
+      "train_vs_test_near_dups": 0,
+      "val_vs_test_near_dups": 0,
+      "train_vs_val_near_dups": 0,
+      "max_train_test_cosine": 0.8804518827047824,
+      "max_val_test_cosine": 0.800064415647702,
+      "max_train_val_cosine": 0.8786343250431367
+    }
+  }
+}

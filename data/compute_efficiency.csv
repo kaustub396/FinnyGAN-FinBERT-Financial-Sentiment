@@ -1,6 +1,0 @@
-method,mean_time_s,std_time_s,mean_gpu_mb,uses_gpu,overhead_vs_baseline_pct
-FinBERT-only (no aug),0.0,0.0,0.0,False,-0.0
-SMOTE (CPU),0.77,0.71,0.0,False,3.5
-Mixup (CPU),0.02,0.0,0.0,False,0.1
-VAE (GPU),19.13,0.33,54.3,True,87.7
-"FinnyGAN (GPU, ours)",53.74,0.45,70.1,True,246.3
